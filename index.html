@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quay Số Trúng Thưởng - Trường Học</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QUAY SỐ TRÚNG THƯỞNG</h1>
+        </header>
+
+        <div class="main-content">
+            <div class="game-section">
+                <div class="prize-selector">
+                    <label for="prize-tier">Chọn Giải Thưởng:</label>
+                    <select id="prize-tier">
+                        <option value="special">🎯 GIẢI ĐẶC BIỆT</option>
+                        <option value="1st">🥇 GIẢI NHẤT</option>
+                        <option value="2nd">🥈 GIẢI NHÌ</option>
+                        <option value="3rd">🥉 GIẢI BA</option>
+                    </select>
+                </div>
+
+        <div class="lottery-machine">
+            <div class="slots-container">
+                <div class="slot" id="slot-1">
+                    <div class="slot-numbers">
+                        <div class="slot-number">0</div>
+                        <div class="slot-number">1</div>
+                        <div class="slot-number">2</div>
+                        <div class="slot-number">3</div>
+                        <div class="slot-number">4</div>
+                        <div class="slot-number">5</div>
+                        <div class="slot-number">6</div>
+                        <div class="slot-number">7</div>
+                        <div class="slot-number">8</div>
+                        <div class="slot-number">9</div>
+                    </div>
+                </div>
+                <div class="slot" id="slot-2">
+                    <div class="slot-numbers">
+                        <div class="slot-number">0</div>
+                        <div class="slot-number">1</div>
+                        <div class="slot-number">2</div>
+                        <div class="slot-number">3</div>
+                        <div class="slot-number">4</div>
+                        <div class="slot-number">5</div>
+                        <div class="slot-number">6</div>
+                        <div class="slot-number">7</div>
+                        <div class="slot-number">8</div>
+                        <div class="slot-number">9</div>
+                    </div>
+                </div>
+                <div class="slot" id="slot-3">
+                    <div class="slot-numbers">
+                        <div class="slot-number">0</div>
+                        <div class="slot-number">1</div>
+                        <div class="slot-number">2</div>
+                        <div class="slot-number">3</div>
+                        <div class="slot-number">4</div>
+                        <div class="slot-number">5</div>
+                        <div class="slot-number">6</div>
+                        <div class="slot-number">7</div>
+                        <div class="slot-number">8</div>
+                        <div class="slot-number">9</div>
+                    </div>
+                </div>
+                <div class="slot" id="slot-4">
+                    <div class="slot-numbers">
+                        <div class="slot-number">0</div>
+                        <div class="slot-number">1</div>
+                        <div class="slot-number">2</div>
+                        <div class="slot-number">3</div>
+                        <div class="slot-number">4</div>
+                        <div class="slot-number">5</div>
+                        <div class="slot-number">6</div>
+                        <div class="slot-number">7</div>
+                        <div class="slot-number">8</div>
+                        <div class="slot-number">9</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="machine-controls">
+                <button class="start-button" id="start-button">BẮT ĐẦU QUAY</button>
+            </div>
+        </div>
+
+        <!-- Hướng dẫn chơi đã ẩn đi theo yêu cầu
+                <!-- Instructions đã ẩn -->
+            </div>
+
+            <div class="sidebar">
+                <h3>🎯 DANH SÁCH TRÚNG THƯỞNG</h3>
+
+                <div class="prize-list hidden" id="prize-list">
+                    <div class="prize-item special-prize hidden" id="special-prize">
+                        <h4>🎯 GIẢI ĐẶC BIỆT</h4>
+                        <div class="prize-numbers" id="special-numbers">
+                            <!-- Numbers will be generated randomly -->
+                        </div>
+                    </div>
+
+                    <div class="prize-item first-prize hidden" id="first-prize">
+                        <h4>🥇 GIẢI NHẤT</h4>
+                        <div class="prize-numbers" id="first-numbers">
+                            <!-- Numbers will be generated randomly -->
+                        </div>
+                    </div>
+
+                    <div class="prize-item second-prize hidden" id="second-prize">
+                        <h4>🥈 GIẢI NHÌ</h4>
+                        <div class="prize-numbers" id="second-numbers">
+                            <!-- Numbers will be generated randomly -->
+                        </div>
+                    </div>
+
+                    <div class="prize-item third-prize hidden" id="third-prize">
+                        <h4>🥉 GIẢI BA</h4>
+                        <div class="prize-numbers" id="third-numbers">
+                            <!-- Numbers will be generated randomly -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-message" id="reveal-message">
+                    Quay số để xem kết quả!
+                </div>
+
+                <div class="random-notice">
+                    <small>🎰 Quay số để bắt đầu chơi!</small>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+</html>
