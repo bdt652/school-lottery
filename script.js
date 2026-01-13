@@ -22,9 +22,35 @@ let hasShownLoseMessage = false; // Flag để chỉ hiển thị thông báo th
 
 // Function to generate a single random winning number for the current tier
 function generateRandomWinner(tier) {
-    // Generate a random 4-digit number (0000-9999)
-    const winner = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
-    console.log(`🎲 Đã random số trúng thưởng ${winner} cho giải ${tier}`);
+    // Generate a random 4-digit number (0000-9999) with optional configured range
+    let start = 0;
+    let end = 9999;
+
+    try {
+        const saved = localStorage.getItem('randomRange');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            const startStr = typeof parsed.start === 'string' ? parsed.start : '0000';
+            const endStr = typeof parsed.end === 'string' ? parsed.end : '9999';
+
+            if (/^[0-9]{4}$/.test(startStr) && /^[0-9]{4}$/.test(endStr)) {
+                start = parseInt(startStr, 10);
+                end = parseInt(endStr, 10);
+            }
+        }
+    } catch {
+        // ignore invalid storage
+    }
+
+    if (start > end) {
+        const tmp = start;
+        start = end;
+        end = tmp;
+    }
+
+    const winnerNum = start + Math.floor(Math.random() * (end - start + 1));
+    const winner = winnerNum.toString().padStart(4, '0');
+    console.log(`🎲 Đã random số trúng thưởng ${winner} (range ${start.toString().padStart(4, '0')}→${end.toString().padStart(4, '0')}) cho giải ${tier}`);
     return winner;
 }
 
